@@ -1,8 +1,8 @@
 [project]
 
 # General
-site_name = "Blog"
-site_description = "A new project generated from the default template project."
+site_name = "Jonathan's Blog"
+site_description = "Jonathan Gaytan's blog about Python, developer tools, and other things worth learning."
 site_author = "Jonathan Gaytan"
 site_url = "https://blog.jonathangaytan.com/"
 
@@ -14,11 +14,8 @@ Copyright &copy; 2026 <a href="https://jonathangaytan.com" target="_blank">Jonat
 
 nav = [
   { "About Me" = "index.md" },
+  { "Blog" = ["blog/index.md"] },
   { "Projects" = "projects.md" },
-  { "Python" = [
-      "blog/python/index.md",
-      "blog/python/packaging.md"
-  ]}
 ]
 
 #extra_css = ["stylesheets/extra.css"]
@@ -139,12 +136,12 @@ features = [
     # When tabs are enabled, top-level sections are rendered in a menu layer
     # below the header for viewports above 1220px, but remain as-is on mobile.
     # https://zensical.org/docs/setup/navigation/#navigation-tabs
-    #"navigation.tabs",
+    "navigation.tabs",
 
     # When sticky tabs are enabled, navigation tabs will lock below the header
     # and always remain visible when scrolling down.
     # https://zensical.org/docs/setup/navigation/#sticky-navigation-tabs
-    #"navigation.tabs.sticky",
+    "navigation.tabs.sticky",
 
     # A back-to-top button can be shown when the user, after scrolling down,
     # starts to scroll up again.
@@ -191,7 +188,7 @@ scheme = "catppuccin-frappe"
 primary = "custom"
 accent = "custom"
 toggle.icon = "lucide/cloud-sun"
-toggle.name = "Switch to Latte"
+toggle.name = "Switch to Mocha"
 
 [[project.theme.palette]]
 scheme = "catppuccin-mocha"
@@ -199,6 +196,23 @@ primary = "custom"
 accent = "custom"
 toggle.icon = "lucide/moon"
 toggle.name = "Switch to Macchiato"
+
+# ----------------------------------------------------------------------------
+# Blog: posts live in docs/blog/posts, authors in docs/blog/.authors.yml
+# https://zensical.org/docs/setup/blog/
+# ----------------------------------------------------------------------------
+[project.plugins.blog]
+post_excerpt = "required"
+categories_allowed = ["Python"]
+
+# RSS feed of blog posts, dated by front matter. Keep `date` a plain date in posts:
+# with the nested created/updated form, the feed falls back to the wrong date.
+[project.plugins.rss]
+match_path = "blog/posts/.*"
+date_from_meta = { as_creation = "date", as_update = "date" }
+
+# Use each page's first paragraph as its description in search and link previews
+[project.plugins.meta-descriptions]
 
 # ----------------------------------------------------------------------------
 # Analytics
@@ -212,6 +226,11 @@ provider = "custom"
 [[project.extra.social]]
 icon = "fontawesome/brands/github"
 link = "https://github.com/jonathan343/blog"
+
+[[project.extra.social]]
+icon = "lucide/rss"
+link = "/feed_rss_created.xml"
+name = "RSS feed"
 
 
 # ----------------------------------------------------------------------------
