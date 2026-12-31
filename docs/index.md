@@ -29,6 +29,6 @@ Music comes up a lot in what I build. I’ve made a
 [Melody](https://www.my-melody.io/), an app that uses AI to surface insights from
 your listening history. I also enjoy photography when I’m away from the screen.
 
-This blog is where I'll write about things I’m learning and thinking about.
+[This blog](blog/index.md) is where I'll write about things I’m learning and thinking about.
 
 For a fuller picture of my work, visit [jonathangaytan.com](https://jonathangaytan.com/).
